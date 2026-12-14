@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c7nc07jex76hl"]
+
+[ext_resource type="PackedScene" uid="uid://wrei1ftngr4v" path="res://player.tscn" id="1_xmy0a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ys2ff"]
+size = Vector2(840, 40)
+
+[node name="FamilyHome" type="Node2D" unique_id=1903323663]
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=1313499254]
+color = Color(0.54901963, 0.4392157, 0.32941177, 1)
+polygon = PackedVector2Array(0, 0, 800, 0, 800, 600, 0, 600)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1104621788]
+
+[node name="NorthWall" type="StaticBody2D" parent="Walls" unique_id=663570141]
+position = Vector2(400, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWall" unique_id=1343657416]
+shape = SubResource("RectangleShape2D_ys2ff")
+
+[node name="NorthWallVisual" type="Polygon2D" parent="Walls/NorthWall" unique_id=1479277020]
+color = Color(0.34901962, 0.27058825, 0.21568628, 1)
+polygon = PackedVector2Array(-420, -20, 420, -20, 420, 20, -420, 20)
+
+[node name="SouthWallLeft" type="StaticBody2D" parent="Walls" unique_id=1915782230]
+position = Vector2(160, 600)
+scale = Vector2(0.429, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWallLeft" unique_id=123518500]
+shape = SubResource("RectangleShape2D_ys2ff")
+
+[node name="SouthWallLeftVisual" type="Polygon2D" parent="Walls/SouthWallLeft" unique_id=48434933]
+color = Color(0.34901962, 0.27058825, 0.21568628, 1)
+polygon = PackedVector2Array(-420, -20, 420, -20, 420, 20, -420, 20)
+
+[node name="SouthWallRight" type="StaticBody2D" parent="Walls" unique_id=1130713402]
+position = Vector2(640, 600)
+scale = Vector2(0.429, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWallRight" unique_id=1877719758]
+shape = SubResource("RectangleShape2D_ys2ff")
+
+[node name="SouthWallRightVisual" type="Polygon2D" parent="Walls/SouthWallRight" unique_id=818962757]
+color = Color(0.34901962, 0.27058825, 0.21568628, 1)
+polygon = PackedVector2Array(-420, -20, 420, -20, 420, 20, -420, 20)
+
+[node name="WestWall" type="StaticBody2D" parent="Walls" unique_id=1169192814]
+position = Vector2(0, 300)
+rotation = 1.5707964
+scale = Vector2(0.762, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWall" unique_id=2058405230]
+shape = SubResource("RectangleShape2D_ys2ff")
+
+[node name="WestWallVisual" type="Polygon2D" parent="Walls/WestWall" unique_id=1175281515]
+color = Color(0.34901962, 0.27058825, 0.21568628, 1)
+polygon = PackedVector2Array(-420, -20, 420, -20, 420, 20, -420, 20)
+
+[node name="EastWall" type="StaticBody2D" parent="Walls" unique_id=517745928]
+position = Vector2(800, 300)
+rotation = 1.5707964
+scale = Vector2(0.762, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWall" unique_id=1214106378]
+shape = SubResource("RectangleShape2D_ys2ff")
+
+[node name="EastWallVisual" type="Polygon2D" parent="Walls/EastWall" unique_id=425405439]
+color = Color(0.34901962, 0.27058825, 0.21568628, 1)
+polygon = PackedVector2Array(-420, -20, 420, -20, 420, 20, -420, 20)
+
+[node name="Player" parent="." unique_id=1391147808 instance=ExtResource("1_xmy0a")]
+position = Vector2(400, 300)

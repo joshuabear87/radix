@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://b0m5067hll63n"]
+
+[ext_resource type="Script" uid="uid://sv87sa5fwt08" path="res://scenes/character_creation.gd" id="1_n44om"]
+[ext_resource type="Texture2D" uid="uid://dby2y5m6qpd0k" path="res://assets/characters/portraits/body/masculine_01.png" id="2_5nl2f"]
+
+[node name="CharacterCreation" type="Control" unique_id=109605341]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n44om")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1737698275]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.12941177, 0.16078432, 1)
+
+[node name="MainLayout" type="HBoxContainer" parent="." unique_id=36347517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = -42.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="CharacterPreview" type="VBoxContainer" parent="MainLayout" unique_id=1319625477]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameTitle" type="Label" parent="MainLayout/CharacterPreview" unique_id=2023075683]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.7882353, 0.6156863, 1)
+theme_override_font_sizes/font_size = 32
+text = "RADIX"
+horizontal_alignment = 1
+
+[node name="Portrait" type="Control" parent="MainLayout/CharacterPreview" unique_id=179936660]
+custom_minimum_size = Vector2(320, 400)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackHair" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=1849894250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Body" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=1746347975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_5nl2f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Clothing" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=34675539]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Eyes" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=96707092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FrontHair" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=1854636408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Equipment" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=251689064]
+visible = false
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BeastTraits" type="TextureRect" parent="MainLayout/CharacterPreview/Portrait" unique_id=1779970934]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharacterStatus" type="Label" parent="MainLayout/CharacterPreview" unique_id=19817720]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.61960787, 0.5372549, 1)
+theme_override_font_sizes/font_size = 18
+text = "Unawakened"
+horizontal_alignment = 1
+
+[node name="CustomizationOptions" type="VBoxContainer" parent="MainLayout" unique_id=432747270]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="CreationTitle" type="Label" parent="MainLayout/CustomizationOptions" unique_id=371387536]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8745098, 0.7882353, 0.6156863, 1)
+theme_override_font_sizes/font_size = 28
+text = "Create your character"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="MainLayout/CustomizationOptions" unique_id=308292873]
+layout_mode = 2
+text = "Character name"
+
+[node name="NameInput" type="LineEdit" parent="MainLayout/CustomizationOptions" unique_id=1708158416]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+placeholder_text = "Enter your name"
+max_length = 24
+
+[node name="BodyLabel" type="Label" parent="MainLayout/CustomizationOptions" unique_id=2047026807]
+layout_mode = 2
+text = "Body type"
+
+[node name="BodySelect" type="OptionButton" parent="MainLayout/CustomizationOptions" unique_id=1196337866]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="HairLabel" type="Label" parent="MainLayout/CustomizationOptions" unique_id=929567932]
+layout_mode = 2
+text = "Hairstyle"
+
+[node name="HairSelect" type="OptionButton" parent="MainLayout/CustomizationOptions" unique_id=1988616702]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="SkinLabel" type="Label" parent="MainLayout/CustomizationOptions" unique_id=1847395814]
+layout_mode = 2
+text = "Skin tone"
+
+[node name="SkinColor" type="ColorPickerButton" parent="MainLayout/CustomizationOptions" unique_id=584104185]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="HairColorLabel" type="Label" parent="MainLayout/CustomizationOptions" unique_id=1933506875]
+layout_mode = 2
+text = "Hair color"
+
+[node name="HairColor" type="ColorPickerButton" parent="MainLayout/CustomizationOptions" unique_id=1529430026]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="EyeColorLabel" type="Label" parent="MainLayout/CustomizationOptions" unique_id=1677054578]
+layout_mode = 2
+text = "Eye color"
+
+[node name="EyeColor" type="ColorPickerButton" parent="MainLayout/CustomizationOptions" unique_id=151875162]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="BeginJourney" type="Button" parent="MainLayout/CustomizationOptions" unique_id=89477457]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Begin Awakening"
