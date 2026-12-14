@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://hhio0bqspioe" path="res://assets/characters/sprites/masculine/idle.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
-size = Vector2(24, 16)
+size = Vector2(12, 9)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5jkw8"]
 animations = [{
@@ -22,11 +22,11 @@ motion_mode = 1
 script = ExtResource("1_onrkg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1991225840]
-position = Vector2(0, 16)
+position = Vector2(0, 12.5)
 shape = SubResource("RectangleShape2D_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=828205228]
-zoom = Vector2(2, 2)
+zoom = Vector2(2.75, 2.75)
 position_smoothing_enabled = true
 
 [node name="Appearance" type="Node2D" parent="." unique_id=1740345735]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://8sqvmivto7vv"]
+
+[ext_resource type="PackedScene" uid="uid://wrei1ftngr4v" path="res://player.tscn" id="1_e5asd"]
+[ext_resource type="Script" uid="uid://xxx6fpx2qwc5" path="res://scenes/house_entrance.gd" id="2_eexne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5asd"]
+size = Vector2(64, 32)
+
+[node name="Village" type="Node2D" unique_id=253717963]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=902623889]
+position = Vector2(-105, 706)
+scale = Vector2(5.077132, 2.8742163)
+color = Color(0.4745098, 0.52156866, 0.40784314, 1)
+polygon = PackedVector2Array(-108.78575, -161.5015, 55.959747, 173.09447, 207.94643, 43.97319, 366.3489, 10.79098, 716.2093, 1.9963439, 1176.4222, 80.74832, 1479.5002, 389.75986, 1784.4446, 644.80676, 2042.9786, 657.599, 2200.561, 738.7495, 2197.875, 1007.78546, 2054.3943, 929.03345, 1896.8118, 962.2132, 1736.3191, 1246.0402, 1458.6831, 1730.5422, 1118.224, 1944.8116, 381.7938, 1834.4789, 86.997826, 1237.6428, -83.268105, 467.31503, -223.839, 5.5965977)
+
+[node name="Player" parent="." unique_id=1391147808 instance=ExtResource("1_e5asd")]
+position = Vector2(1757, 1607)
+
+[node name="HouseEntrance" type="Area2D" parent="." unique_id=1640369192]
+script = ExtResource("2_eexne")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HouseEntrance" unique_id=2065540152]
+position = Vector2(1758, 1596)
+shape = SubResource("RectangleShape2D_e5asd")
