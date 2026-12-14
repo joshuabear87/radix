@@ -43,7 +43,7 @@ func transition_to(scene_path: String, spawn_name: String) -> void:
 
 	transitioning = true
 
-	var player = get_tree().current_scene.get_node_or_null("Player")
+	var player = get_tree().current_scene.find_child("Player", true, false)
 
 	if player != null:
 		saved_direction = player.facing_direction
@@ -66,7 +66,7 @@ func _change_scene(scene_path: String, spawn_name: String) -> void:
 	if error != OK:
 		await fade_to(0.0, fade_in_duration)
 
-		var old_player = get_tree().current_scene.get_node_or_null("Player")
+		var old_player = get_tree().current_scene.find_child("Player", true, false)
 
 		if old_player != null:
 			old_player.set_physics_process(true)
@@ -78,7 +78,7 @@ func _change_scene(scene_path: String, spawn_name: String) -> void:
 	await get_tree().scene_changed
 
 	var scene = get_tree().current_scene
-	var player = scene.get_node_or_null("Player")
+	var player = scene.find_child("Player", true, false)
 	var spawn = scene.get_node_or_null(spawn_name)
 
 	# Position the player

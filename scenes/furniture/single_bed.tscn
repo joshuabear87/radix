@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dy6hgu4skjuuq"]
+
+[ext_resource type="Texture2D" uid="uid://b8gbhtgwyupxh" path="res://assets/environments/furniture/radix_single_bed.png" id="1_4oxdx"]
+[ext_resource type="Script" uid="uid://fhf8pio64fq1" path="res://scripts/single_bed.gd" id="1_aj4mm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aj4mm"]
+size = Vector2(32, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4oxdx"]
+size = Vector2(62, 84)
+
+[node name="SingleBed" type="StaticBody2D" unique_id=88230224]
+script = ExtResource("1_aj4mm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151287619]
+texture_filter = 1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_4oxdx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513602097]
+position = Vector2(0, 10.5)
+shape = SubResource("RectangleShape2D_aj4mm")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=768132474]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=988432133]
+shape = SubResource("RectangleShape2D_4oxdx")

@@ -143,7 +143,10 @@ func handle_interaction() -> void:
 
 
 func interact() -> void:
-	print("Interact")
+	for object in get_tree().get_nodes_in_group("interactable"):
+		if object.can_interact(self):
+			object.interact()
+			return
 
 
 func use_consumable() -> void:

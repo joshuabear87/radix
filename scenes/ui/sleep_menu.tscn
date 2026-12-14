@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bq8xq2dfy8dm5"]
+
+[ext_resource type="Script" uid="uid://dj77pntl17k42" path="res://scripts/sleep_menu.gd" id="1_ruf82"]
+
+[node name="SleepMenu" type="Control" unique_id=1522616549]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ruf82")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1260112387]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1849272050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1196324426]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=101871478]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1509505507]
+layout_mode = 2
+text = "Rest"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=911107589]
+layout_mode = 2
+text = "Would you like to rest until morning?"
+horizontal_alignment = 1
+
+[node name="SleepButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1760599467]
+layout_mode = 2
+text = "Sleep until morning"
+
+[node name="CancelButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2112383980]
+layout_mode = 2
+text = "Cancel"
