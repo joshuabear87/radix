@@ -239,30 +239,29 @@ y_sort_enabled = true
 position = Vector2(138, 124)
 
 [node name="SingleBed" parent="WorldObjects" unique_id=88230224 instance=ExtResource("4_hiq5h")]
-position = Vector2(61, 40)
+position = Vector2(73, 37)
 
 [node name="DoubleBed" parent="WorldObjects" unique_id=1597894382 instance=ExtResource("5_6bsbo")]
-position = Vector2(246, 40)
+position = Vector2(237, 37)
 thought_message = "Mom and dad's bed. The vines are sustained by their plant beast's mana, allowing them to grow without soil or nutrients."
 
 [node name="BedsideTable" parent="WorldObjects" unique_id=1510295546 instance=ExtResource("7_7knfg")]
-position = Vector2(199, 23)
+position = Vector2(196, 31)
 
 [node name="OilLantern" parent="WorldObjects/BedsideTable/LanternPosition" parent_id_path=PackedInt32Array(1510295546, 1775945028) index="0" unique_id=485874054]
-z_index = 2
-position = Vector2(0, -14.1)
+position = Vector2(0, -13.1)
 
 [node name="BedsideTable2" parent="WorldObjects" unique_id=1136032124 instance=ExtResource("7_7knfg")]
-position = Vector2(109, 22)
+position = Vector2(34, 32)
 
 [node name="Windows" type="Node2D" parent="." unique_id=422528489]
 z_index = 1
 
 [node name="Window" parent="Windows" unique_id=1887122312 instance=ExtResource("7_7ucm2")]
-position = Vector2(61, -10)
+position = Vector2(73, -9)
 
 [node name="LargeWindow" parent="Windows" unique_id=1198288912 instance=ExtResource("7_7ucm2")]
-position = Vector2(182, -10)
+position = Vector2(213, -9)
 day_texture = ExtResource("8_qurl4")
 night_texture = ExtResource("9_7knfg")
 

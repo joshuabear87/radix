@@ -20,9 +20,9 @@ texture = ExtResource("1_mwwar")
 
 [node name="FlameLight" type="PointLight2D" parent="." unique_id=786293696]
 color = Color(1, 0.8235294, 0.6039216, 1)
-energy = 0.8
+energy = 0.65
 texture = ExtResource("2_eirot")
-texture_scale = 0.8
+texture_scale = 1.1
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1873720201]
 
