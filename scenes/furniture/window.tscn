@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cunsmldeuv87r"]
+
+[ext_resource type="Texture2D" uid="uid://bdorlebo524ty" path="res://assets/environments/furniture/radix_window_small_day.png" id="1_r5tcy"]
+[ext_resource type="Script" uid="uid://bx555mx4grwbq" path="res://scripts/window.gd" id="1_syrfp"]
+[ext_resource type="Texture2D" uid="uid://dteiywa6coxg4" path="res://assets/environments/lighting/radix_window_sunlight.png" id="1_u7nr3"]
+[ext_resource type="Texture2D" uid="uid://bkuobxgv58kmv" path="res://assets/environments/furniture/radix_window_small_frame.png" id="2_j0bjn"]
+[ext_resource type="Texture2D" uid="uid://cskrncn6h7b2r" path="res://assets/environments/furniture/radix_window_small_night.png" id="3_dxwhg"]
+
+[node name="Window" type="Node2D" unique_id=1887122312]
+script = ExtResource("1_syrfp")
+day_texture = ExtResource("1_r5tcy")
+night_texture = ExtResource("3_dxwhg")
+maximum_light_energy = 0.55
+
+[node name="OutdoorView" type="Sprite2D" parent="." unique_id=634242320]
+texture_filter = 1
+texture = ExtResource("1_r5tcy")
+
+[node name="WindowFrame" type="Sprite2D" parent="." unique_id=1597962477]
+texture_filter = 1
+texture = ExtResource("2_j0bjn")
+
+[node name="Sunlight" type="PointLight2D" parent="." unique_id=1228661996]
+texture_filter = 2
+position = Vector2(0, 100)
+color = Color(1, 0.9411765, 0.8235294, 1)
+energy = 0.5
+texture = ExtResource("1_u7nr3")
+offset = Vector2(0, 32)
+texture_scale = 1.25

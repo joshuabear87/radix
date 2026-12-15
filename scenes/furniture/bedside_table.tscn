@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d3p53xgjhrphj"]
+
+[ext_resource type="Texture2D" uid="uid://dqp77ra8teec5" path="res://assets/environments/furniture/radix_bedside_table.png" id="1_qfp2h"]
+[ext_resource type="PackedScene" uid="uid://dbtkmv0png2m" path="res://scenes/furniture/oil_lantern.tscn" id="2_8tx8y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aj4mm"]
+size = Vector2(18, 18)
+
+[node name="BedsideTable" type="StaticBody2D" unique_id=88230224]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151287619]
+texture_filter = 1
+texture = ExtResource("1_qfp2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513602097]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_aj4mm")
+
+[node name="LanternPosition" type="Marker2D" parent="." unique_id=1775945028]
+position = Vector2(0, -0.9)
+
+[node name="OilLantern" parent="LanternPosition" unique_id=485874054 instance=ExtResource("2_8tx8y")]
+position = Vector2(-4, -14.1)

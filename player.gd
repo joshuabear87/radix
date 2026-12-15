@@ -8,6 +8,10 @@ const IDLE_SPRITE = preload("res://assets/characters/sprites/masculine/idle.png"
 
 var animation_direction: String = "down"
 
+const THOUGHT_BUBBLE = preload("res://scenes/ui/thought_bubble.tscn")
+
+var active_thought: Node2D
+
 # ==========================================
 # MOVEMENT SETTINGS
 # ==========================================
@@ -298,3 +302,13 @@ func update_animation() -> void:
 		body.speed_scale = 1.5
 	else:
 		body.speed_scale = 1.0
+
+func show_thought(message: String) -> void:
+	if is_instance_valid(active_thought):
+		active_thought.queue_free()
+
+	active_thought = THOUGHT_BUBBLE.instantiate()
+	add_child(active_thought)
+	active_thought.scale = Vector2(0.55, 0.55)
+	active_thought.position = Vector2(0, -36)
+	active_thought.show_thought(message)

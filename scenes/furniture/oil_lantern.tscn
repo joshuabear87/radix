@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dbtkmv0png2m"]
+
+[ext_resource type="Script" uid="uid://fx8f83gn1ecc" path="res://scripts/oil_lantern.gd" id="1_eirot"]
+[ext_resource type="Texture2D" uid="uid://cddes08yk60jp" path="res://assets/environments/furniture/radix_oil_lantern_off.png" id="1_mwwar"]
+[ext_resource type="Texture2D" uid="uid://ceth0giam1nh" path="res://assets/environments/lighting/radix_light_radial.png" id="2_eirot"]
+[ext_resource type="Texture2D" uid="uid://1rmxab46bu8x" path="res://assets/environments/furniture/radix_oil_lantern_on.png" id="2_ewxrh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fuqsp"]
+radius = 36.0
+
+[node name="OilLantern" type="Node2D" unique_id=485874054]
+script = ExtResource("1_eirot")
+lit_texture = ExtResource("2_ewxrh")
+unlit_texture = ExtResource("1_mwwar")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1263545134]
+texture_filter = 1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_mwwar")
+
+[node name="FlameLight" type="PointLight2D" parent="." unique_id=786293696]
+color = Color(1, 0.8235294, 0.6039216, 1)
+energy = 0.8
+texture = ExtResource("2_eirot")
+texture_scale = 0.8
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1873720201]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=166862026]
+shape = SubResource("CircleShape2D_fuqsp")

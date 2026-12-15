@@ -1,9 +1,17 @@
 [gd_scene format=4 uid="uid://c7nc07jex76hl"]
 
 [ext_resource type="PackedScene" uid="uid://wrei1ftngr4v" path="res://player.tscn" id="1_xmy0a"]
+[ext_resource type="Texture2D" uid="uid://bl1tfjd78n101" path="res://assets/environments/tilesets/plaster_endcaps.png" id="1_y2ldp"]
 [ext_resource type="Script" uid="uid://dgi636cay38o6" path="res://scripts/exit_door.gd" id="3_4yj1x"]
 [ext_resource type="Texture2D" uid="uid://d0q7v74q3n54g" path="res://assets/environments/tilesets/side_walls.png" id="3_hiq5h"]
 [ext_resource type="PackedScene" uid="uid://dy6hgu4skjuuq" path="res://scenes/furniture/single_bed.tscn" id="4_hiq5h"]
+[ext_resource type="PackedScene" uid="uid://dpnww1w6uk2qe" path="res://scenes/furniture/double_bed.tscn" id="5_6bsbo"]
+[ext_resource type="PackedScene" uid="uid://d3p53xgjhrphj" path="res://scenes/furniture/bedside_table.tscn" id="7_7knfg"]
+[ext_resource type="PackedScene" uid="uid://cunsmldeuv87r" path="res://scenes/furniture/window.tscn" id="7_7ucm2"]
+[ext_resource type="Texture2D" uid="uid://cy15qlcb6sch6" path="res://assets/environments/furniture/radix_window_large_day.png" id="8_qurl4"]
+[ext_resource type="Script" uid="uid://bre7whbv3rpal" path="res://scripts/ambient_light.gd" id="8_sfidl"]
+[ext_resource type="Texture2D" uid="uid://cd0kwwt8a8ox6" path="res://assets/environments/furniture/radix_window_large_night.png" id="9_7knfg"]
+[ext_resource type="Texture2D" uid="uid://c82ehqf4dmigx" path="res://assets/environments/furniture/radix_window_large_frame.png" id="10_fuqsp"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hiq5h"]
 load_path = "res://.godot/imported/wood_flooring.png-1f864f2f491df3818f195d5d60272f91.ctex"
@@ -42,10 +50,13 @@ size = Vector2(428.90448, 17)
 size = Vector2(165.50122, 17)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hiq5h"]
-size = Vector2(423.88458, 14)
+size = Vector2(452.75598, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y2ldp"]
 size = Vector2(429.1861, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfidl"]
+size = Vector2(16, 113)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4yj1x"]
 load_path = "res://.godot/imported/plaster_walls.png-4ec3014c79dde708ccd66270c2c1b831.ctex"
@@ -70,9 +81,18 @@ texture_region_size = Vector2i(32, 32)
 2:3/0 = 0
 3:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y2ldp"]
+texture = ExtResource("1_y2ldp")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_4yj1x"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_hiq5h")
+sources/1 = SubResource("TileSetAtlasSource_y2ldp")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xmy0a"]
 load_path = "res://.godot/imported/side_walls.png-a94f11b7e4e4a3746b52a2b04b2bdcb5.ctex"
@@ -159,7 +179,7 @@ rotation = 1.5707964
 scale = Vector2(0.762, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWall" unique_id=2058405230]
-position = Vector2(-236.87668, -9.000005)
+position = Vector2(-222.44098, -9.000006)
 shape = SubResource("RectangleShape2D_hiq5h")
 
 [node name="WestWallVisual" type="Polygon2D" parent="Walls/WestWall" unique_id=1175281515]
@@ -181,9 +201,15 @@ visible = false
 color = Color(0.34901962, 0.27058825, 0.21568628, 1)
 polygon = PackedVector2Array(-420, -20, 420, -20, 420, 20, -420, 20)
 
+[node name="InteriorWalls" type="StaticBody2D" parent="Walls" unique_id=319774921]
+
+[node name="LeftHallwayWall" type="CollisionShape2D" parent="Walls/InteriorWalls" unique_id=764705660]
+position = Vector2(136, 28)
+shape = SubResource("RectangleShape2D_sfidl")
+
 [node name="WallTiles" type="TileMapLayer" parent="." unique_id=1764932895]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAABAP//AAAAAAAAAAACAP//AAABAAAAAAADAP//AAACAAAAAAAEAP//AAADAAAAAAAFAP//AAAAAAAAAAAGAP//AAABAAAAAAAHAP//AAACAAAAAAAIAP//AAADAAAAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAADAAAAAAACAAEAAAAEAAAAAAADAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAHAAAAAAACAAEAAAAIAAAAAAADAAEAAAAAAP//AAAAAAIAAAAAAAAAAAAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAABAP//AAAAAAAAAAACAP//AAABAAAAAAADAP//AAACAAAAAAAEAP//AAADAAAAAAAFAP//AAAAAAAAAAAGAP//AAABAAAAAAAHAP//AAACAAAAAAAIAP//AAADAAAAAAABAAAAAAAAAAEAAAACAAAAAAABAAEAAAADAAAAAAACAAEAAAAEAAAAAAADAAEAAAAFAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAHAAAAAAACAAEAAAAIAAAAAAADAAEAAAAAAP//AAAAAAIAAAAAAAAAAAAAAAMAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAEAAAA=")
 tile_set = SubResource("TileSet_4yj1x")
 
 [node name="SideWallTiles" type="TileMapLayer" parent="." unique_id=589851694]
@@ -193,7 +219,7 @@ tile_set = SubResource("TileSet_hiq5h")
 
 [node name="SideWallTilesOverlay" type="TileMapLayer" parent="." unique_id=1088348547]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAADABAAkAAAAAAAAAAFACAAkAAAAAAAAAAFADAAkAAAAAAAAAAFAEAAkAAAAAAAAAAFAHAAkAAAAAAAAAAFAIAAkAAAAAAAAAAFAJAAkAAAAAAAAAADA=")
+tile_map_data = PackedByteArray("AAAAAAkAAAAAAAAAADABAAkAAAAAAAAAAFACAAkAAAAAAAAAAFADAAkAAAAAAAAAAFAEAAkAAAAAAAAAAFAHAAkAAAAAAAAAAFAIAAkAAAAAAAAAAFAJAAkAAAAAAAAAADAEAAAAAAABAAAAAAAEAP//AAABAAAAAAA=")
 tile_set = SubResource("TileSet_7ucm2")
 
 [node name="ExitDoor" type="Area2D" parent="." unique_id=712596882]
@@ -210,7 +236,53 @@ position = Vector2(208, 295)
 y_sort_enabled = true
 
 [node name="Player" parent="WorldObjects" unique_id=1391147808 instance=ExtResource("1_xmy0a")]
-position = Vector2(144, 87)
+position = Vector2(138, 124)
 
 [node name="SingleBed" parent="WorldObjects" unique_id=88230224 instance=ExtResource("4_hiq5h")]
 position = Vector2(61, 40)
+
+[node name="DoubleBed" parent="WorldObjects" unique_id=1597894382 instance=ExtResource("5_6bsbo")]
+position = Vector2(246, 40)
+thought_message = "Mom and dad's bed. The vines are sustained by their plant beast's mana, allowing them to grow without soil or nutrients."
+
+[node name="BedsideTable" parent="WorldObjects" unique_id=1510295546 instance=ExtResource("7_7knfg")]
+position = Vector2(199, 23)
+
+[node name="OilLantern" parent="WorldObjects/BedsideTable/LanternPosition" parent_id_path=PackedInt32Array(1510295546, 1775945028) index="0" unique_id=485874054]
+z_index = 2
+position = Vector2(0, -14.1)
+
+[node name="BedsideTable2" parent="WorldObjects" unique_id=1136032124 instance=ExtResource("7_7knfg")]
+position = Vector2(109, 22)
+
+[node name="Windows" type="Node2D" parent="." unique_id=422528489]
+z_index = 1
+
+[node name="Window" parent="Windows" unique_id=1887122312 instance=ExtResource("7_7ucm2")]
+position = Vector2(61, -10)
+
+[node name="LargeWindow" parent="Windows" unique_id=1198288912 instance=ExtResource("7_7ucm2")]
+position = Vector2(182, -10)
+day_texture = ExtResource("8_qurl4")
+night_texture = ExtResource("9_7knfg")
+
+[node name="OutdoorView" parent="Windows/LargeWindow" index="0" unique_id=634242320]
+texture = ExtResource("8_qurl4")
+
+[node name="WindowFrame" parent="Windows/LargeWindow" index="1" unique_id=1597962477]
+texture = ExtResource("10_fuqsp")
+
+[node name="Sunlight" parent="Windows/LargeWindow" index="2" unique_id=1228661996]
+position = Vector2(1, 101)
+texture_scale = 1.5
+
+[node name="AmbientLight" type="CanvasModulate" parent="." unique_id=486536329]
+color = Color(0.70980394, 0.6901961, 0.65882355, 1)
+script = ExtResource("8_sfidl")
+day_color = Color(0.87058824, 0.85490197, 0.83137256, 1)
+night_color = Color(0.48235294, 0.52156866, 0.62352943, 1)
+sunrise_color = Color(0.8509804, 0.76862746, 0.6666667, 1)
+sunset_color = Color(0.7882353, 0.63529414, 0.5411765, 1)
+
+[editable path="WorldObjects/BedsideTable"]
+[editable path="Windows/LargeWindow"]

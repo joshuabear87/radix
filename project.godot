@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneManager="*uid://cj84yue33p5p2"
+GameClock="*uid://s3qbn0wqoc3e"
 
 [display]
 

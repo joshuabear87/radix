@@ -48,14 +48,16 @@ func interact() -> void:
 
 
 func _on_sleep_confirmed() -> void:
-	await SceneManager.fade_to(1.0, 0.6)
+	GameClock.paused = true
 
+	await SceneManager.fade_to(1.0, 0.6)
 	await get_tree().create_timer(0.8).timeout
 
-	print("A new day begins.")
+	GameClock.sleep_until_morning()
 
 	await SceneManager.fade_to(0.0, 0.6)
 
+	GameClock.paused = false
 	_close_menu()
 
 

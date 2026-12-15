@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dpnww1w6uk2qe"]
+
+[ext_resource type="Texture2D" uid="uid://crybogth5dcj4" path="res://assets/environments/furniture/radix_double_bed.png" id="1_10l1h"]
+[ext_resource type="Script" uid="uid://px2twgl2nxfq" path="res://scripts/double_bed.gd" id="1_lo840"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aj4mm"]
+size = Vector2(44, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4oxdx"]
+size = Vector2(52, 72)
+
+[node name="DoubleBed" type="StaticBody2D" unique_id=88230224]
+script = ExtResource("1_lo840")
+thought_message = "Mom and Dad's bed. The vines are sustained by their plant beast's mana, allowing them to grow without soil or nutrients."
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151287619]
+texture_filter = 1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_10l1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513602097]
+position = Vector2(0, 9.5)
+shape = SubResource("RectangleShape2D_aj4mm")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=768132474]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=988432133]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_4oxdx")
