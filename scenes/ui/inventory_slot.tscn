@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d2gd22u43pdgm"]
+
+[ext_resource type="Script" uid="uid://3enlrtbx7t0l" path="res://scripts/inventory/inventory_slot.gd" id="1_kscix"]
+
+[node name="InventorySlot" type="Button" unique_id=1242766231]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_kscix")
+
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=1165149817]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="." unique_id=423531654]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "99"
+horizontal_alignment = 2
+vertical_alignment = 2

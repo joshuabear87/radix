@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c6vhkh4wd5bdw"]
+
+[ext_resource type="Script" uid="uid://geknnfkdr644" path="res://scripts/inventory/item_data.gd" id="1_v5tfu"]
+
+[resource]
+script = ExtResource("1_v5tfu")
+id = &"mana_leaf"
+display_name = "Mana Leaf"
+description = "A leaf containing trace amounts of plant mana. Commonly used in basic cultivation preparations."
+sell_value = 5
+metadata/_custom_type_script = "uid://geknnfkdr644"

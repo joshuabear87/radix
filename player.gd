@@ -12,6 +12,12 @@ const THOUGHT_BUBBLE = preload("res://scenes/ui/thought_bubble.tscn")
 
 var active_thought: Node2D
 
+const INVENTORY_UI = preload("res://scenes/ui/inventory_ui.tscn")
+
+var inventory_layer: CanvasLayer
+var inventory_menu: Control
+var inventory_open: bool = false
+
 # ==========================================
 # MOVEMENT SETTINGS
 # ==========================================
@@ -59,6 +65,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("inventory"):
+		toggle_inventory()
+		get_viewport().set_input_as_handled()
+		return
+
+	if inventory_open:
+		if event.is_action_pressed("ui_cancel"):
+			close_inventory()
+
+		get_viewport().set_input_as_handled()
+		return
+	
 	if event.is_action_pressed("inventory"):
 		open_inventory()
 
@@ -195,8 +213,44 @@ func use_ability(slot: int) -> void:
 # GAME MENUS
 # ==========================================
 
+func toggle_inventory() -> void:
+	if inventory_open:
+		close_inventory()
+	else:
+		open_inventory()
+
+
 func open_inventory() -> void:
-	print("Open inventory")
+	if inventory_open or SceneManager.transitioning:
+		return
+
+	inventory_open = true
+
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	update_animation()
+
+	inventory_layer = CanvasLayer.new()
+	inventory_layer.layer = 50
+	add_child(inventory_layer)
+
+	inventory_menu = INVENTORY_UI.instantiate()
+	inventory_layer.add_child(inventory_menu)
+
+	inventory_menu.tree_exited.connect(_on_inventory_closed)
+
+
+func close_inventory() -> void:
+	if is_instance_valid(inventory_menu):
+		inventory_menu.queue_free()
+
+
+func _on_inventory_closed() -> void:
+	if is_instance_valid(inventory_layer):
+		inventory_layer.queue_free()
+
+	inventory_open = false
+	set_physics_process(true)
 
 
 func open_character_stats() -> void:

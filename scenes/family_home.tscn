@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dpnww1w6uk2qe" path="res://scenes/furniture/double_bed.tscn" id="5_6bsbo"]
 [ext_resource type="PackedScene" uid="uid://d3p53xgjhrphj" path="res://scenes/furniture/bedside_table.tscn" id="7_7knfg"]
 [ext_resource type="PackedScene" uid="uid://cunsmldeuv87r" path="res://scenes/furniture/window.tscn" id="7_7ucm2"]
+[ext_resource type="PackedScene" uid="uid://cut40t7dydqjs" path="res://scenes/furniture/storage_chest.tscn" id="8_fuqsp"]
 [ext_resource type="Texture2D" uid="uid://cy15qlcb6sch6" path="res://assets/environments/furniture/radix_window_large_day.png" id="8_qurl4"]
 [ext_resource type="Script" uid="uid://bre7whbv3rpal" path="res://scripts/ambient_light.gd" id="8_sfidl"]
 [ext_resource type="Texture2D" uid="uid://cd0kwwt8a8ox6" path="res://assets/environments/furniture/radix_window_large_night.png" id="9_7knfg"]
@@ -253,6 +254,10 @@ position = Vector2(0, -13.1)
 
 [node name="BedsideTable2" parent="WorldObjects" unique_id=1136032124 instance=ExtResource("7_7knfg")]
 position = Vector2(34, 32)
+
+[node name="StorageChest" parent="WorldObjects" unique_id=2056801293 instance=ExtResource("8_fuqsp")]
+position = Vector2(73, 64)
+scale = Vector2(0.8, 0.8)
 
 [node name="Windows" type="Node2D" parent="." unique_id=422528489]
 z_index = 1
